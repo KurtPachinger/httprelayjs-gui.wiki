@@ -17,18 +17,33 @@ A tool to visualize version control for proxy routes in HTTPRelay-js.
 
 ```mermaid
 flowchart LR;
+proxy(proxy url)
 loadProxy(load assets)
 loadServe(load httprelay)
- uid-->proxy
- proxy--yes-->client-->loadProxy-->init
- proxy--no-->server-->loadServe-->init
 
+uid-->proxy
+proxy--yes-->client-->loadProxy-->init
+proxy--no-->server-->loadServe-->init
+init-->fetch
+
+subgraph fetch
+ SERVE--daemon-->GET
  GET--log-->SERVE
- SERVE--revlist-->GET
+end
 
-SERVE-->daemon
-daemon-->UAC--init,queue-->config
-daemon-->auth--prune,latency-->revlist
-UAC-->unload/deny-->auth
+p1(init, queue)
+p2(prune, latency)
+ subgraph daemon
+   direction TB;
+   subgraph UAC
+     direction TB;
+     p1-->config
+   end
+   unload
+   subgraph auth
+     direction TB;
+     p2-->revlist
+   end
+ end
 
 ```
