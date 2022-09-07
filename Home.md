@@ -27,9 +27,10 @@ proxy--no-->server-->loadServe-->init
 init-->fetch
 
 subgraph fetch
- SERVE--daemon-->GET
+ SERVE--revlist-->GET
  GET--log-->SERVE
 end
+SERVE-->daemon
 
 p1(init, queue)
 p2(prune, latency)
