@@ -14,7 +14,7 @@ A tool to visualize version control for proxy routes in HTTPRelay-js.
 * Send data packets to master for re-distribution
 * Receive data packets from head of timeline
 
-
+### Process
 ```mermaid
 flowchart LR;
 proxy(proxy url)
